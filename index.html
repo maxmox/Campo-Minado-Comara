@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campo Minado</title>
+  <meta name="description" content="Jogue Campo Minado com visual moderno e escuro. Escolha sua dificuldade e tente sobreviver!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-particles" id="particles"></div>
+
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">💣</span>
+        <h1>Campo <span class="accent">Minado</span></h1>
+      </div>
+    </header>
+
+    <!-- Difficulty selector -->
+    <section class="difficulty-section" id="difficultySection">
+      <h2>Escolha a Dificuldade</h2>
+      <div class="difficulty-cards">
+        <button class="diff-card" id="easyBtn" onclick="startGame('easy')">
+          <span class="diff-icon">🌿</span>
+          <span class="diff-name">Fácil</span>
+          <span class="diff-info">9×9 · 10 minas</span>
+        </button>
+        <button class="diff-card selected" id="mediumBtn" onclick="startGame('medium')">
+          <span class="diff-icon">🔥</span>
+          <span class="diff-name">Médio</span>
+          <span class="diff-info">16×16 · 40 minas</span>
+        </button>
+        <button class="diff-card" id="hardBtn" onclick="startGame('hard')">
+          <span class="diff-icon">💀</span>
+          <span class="diff-name">Difícil</span>
+          <span class="diff-info">30×16 · 99 minas</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Game HUD -->
+    <div class="hud" id="hud">
+      <div class="hud-item">
+        <span class="hud-icon">💣</span>
+        <span class="hud-value" id="mineCount">0</span>
+      </div>
+      <button class="reset-btn" id="resetBtn" onclick="resetGame()">
+        <span id="resetIcon">😊</span>
+      </button>
+      <div class="hud-item">
+        <span class="hud-icon">⏱</span>
+        <span class="hud-value" id="timer">000</span>
+      </div>
+    </div>
+
+    <!-- Board -->
+    <main class="board-wrapper">
+      <div class="board" id="board"></div>
+    </main>
+
+    <!-- Ranking -->
+    <section class="ranking-section" id="rankingSection">
+      <h3>🏆 Ranking de Melhores Tempos</h3>
+      <div class="ranking-tabs">
+        <button class="ranking-tab" id="tabEasy"   onclick="switchRankTab('easy')">🌿 Fácil</button>
+        <button class="ranking-tab active" id="tabMedium" onclick="switchRankTab('medium')">🔥 Médio</button>
+        <button class="ranking-tab" id="tabHard"   onclick="switchRankTab('hard')">💀 Difícil</button>
+      </div>
+      <div class="ranking-table" id="rankingTable"></div>
+    </section>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay">
+      <div class="overlay-card">
+        <div class="overlay-icon" id="overlayIcon"></div>
+        <h2 class="overlay-title" id="overlayTitle"></h2>
+        <p class="overlay-subtitle" id="overlaySubtitle"></p>
+        <div class="overlay-actions">
+          <button class="btn-primary" onclick="resetGame()">Jogar Novamente</button>
+          <button class="btn-secondary" onclick="closeOverlay()">Ver Tabuleiro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
