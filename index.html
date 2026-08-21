@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Campo Minado</title>
   <meta name="description" content="Jogue Campo Minado com visual moderno e escuro. Escolha sua dificuldade e tente sobreviver!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,6 +20,13 @@
         <h1>Campo <span class="accent">Minado</span></h1>
       </div>
     </header>
+
+    <!-- Player Bar -->
+    <div class="player-bar" id="playerBar">
+      <span class="player-avatar">👤</span>
+      <span class="player-name-display" id="playerNameDisplay">Jogador</span>
+      <button class="edit-name-btn" onclick="showNameModal()" title="Editar nome">✏️</button>
+    </div>
 
     <!-- Difficulty selector -->
     <section class="difficulty-section" id="difficultySection">
@@ -74,7 +81,7 @@
       <div class="ranking-table" id="rankingTable"></div>
     </section>
 
-    <!-- Overlay -->
+    <!-- Overlay (Game End) -->
     <div class="overlay" id="overlay">
       <div class="overlay-card">
         <div class="overlay-icon" id="overlayIcon"></div>
@@ -84,6 +91,17 @@
           <button class="btn-primary" onclick="resetGame()">Jogar Novamente</button>
           <button class="btn-secondary" onclick="closeOverlay()">Ver Tabuleiro</button>
         </div>
+      </div>
+    </div>
+
+    <!-- Name Modal -->
+    <div class="name-modal" id="nameModal">
+      <div class="name-card">
+        <div class="name-card-icon">🎮</div>
+        <h2 class="name-card-title">Bem-vindo!</h2>
+        <p class="name-card-sub">Como devemos te chamar?</p>
+        <input type="text" id="nameInput" class="name-input" placeholder="Seu nome..." maxlength="20" />
+        <button class="btn-primary" id="nameConfirmBtn" onclick="confirmName()">Jogar! 🚀</button>
       </div>
     </div>
   </div>

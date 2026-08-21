@@ -14,6 +14,7 @@ const DIFFICULTIES = {
 
 const RANK_KEY   = 'campoMinado_ranking';
 const MAX_SCORES = 5;
+const NAME_KEY   = 'campoMinado_playerName';
 let   rankTab    = 'medium'; // currently shown tab
 
 // ────────────────────────────────────────────
@@ -38,8 +39,11 @@ let state = {
 // ────────────────────────────────────────────
 window.addEventListener('DOMContentLoaded', () => {
   spawnParticles();
+  updateNameDisplay();
+  if (!loadPlayerName()) showNameModal();
   initGame('medium');
   renderRanking();
+  window.addEventListener('resize', computeCellSize);
 });
 
 function startGame(difficulty) {
@@ -73,6 +77,7 @@ function initGame(difficulty) {
   setResetIcon('😊');
   closeOverlay();
   buildBoard();
+  computeCellSize();
 }
 
 function resetGame() {
@@ -471,6 +476,7 @@ function saveScore(difficulty, seconds) {
   const list = all[difficulty] || [];
 
   const entry = {
+    player: loadPlayerName() || 'Jogador',
     time: seconds,
     date: new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' }),
   };
@@ -516,7 +522,7 @@ function renderRanking(highlightTime = null) {
   const header = `
     <div class="ranking-header">
       <span>#</span>
-      <span>Posição</span>
+      <span>Jogador</span>
       <span style="text-align:right">Tempo</span>
       <span style="text-align:right">Data</span>
     </div>`;
@@ -530,7 +536,7 @@ function renderRanking(highlightTime = null) {
     return `
       <div class="ranking-row ${cls}" style="animation-delay:${i * 60}ms">
         <span class="rank-pos">${medal}</span>
-        <span class="rank-name">${i + 1}º lugar${badge}</span>
+        <span class="rank-name">${entry.player || 'Jogador'}${badge}</span>
         <span class="rank-time">${timeStr}</span>
         <span class="rank-date">${entry.date}</span>
       </div>`;
@@ -544,4 +550,73 @@ function formatTime(s) {
   const m = Math.floor(s / 60);
   const sec = s % 60;
   return `${m}m ${String(sec).padStart(2, '0')}s`;
+}
+
+// ────────────────────────────────────────────
+// PLAYER NAME
+// ────────────────────────────────────────────
+function loadPlayerName() {
+  return (localStorage.getItem(NAME_KEY) || '').trim();
+}
+
+function savePlayerName(name) {
+  localStorage.setItem(NAME_KEY, name.trim());
+}
+
+function showNameModal() {
+  const modal = document.getElementById('nameModal');
+  const input = document.getElementById('nameInput');
+  if (!modal) return;
+  modal.classList.add('active');
+  if (input) {
+    input.value = loadPlayerName();
+    setTimeout(() => input.focus(), 150);
+    input.onkeydown = (e) => { if (e.key === 'Enter') confirmName(); };
+  }
+}
+
+function hideNameModal() {
+  document.getElementById('nameModal')?.classList.remove('active');
+}
+
+function confirmName() {
+  const input = document.getElementById('nameInput');
+  const raw   = input?.value.trim();
+  const name  = raw || 'Jogador';
+  savePlayerName(name);
+  updateNameDisplay();
+  hideNameModal();
+}
+
+function updateNameDisplay() {
+  const el   = document.getElementById('playerNameDisplay');
+  const name = loadPlayerName();
+  if (el) el.textContent = name || 'Jogador';
+}
+
+// ────────────────────────────────────────────
+// RESPONSIVE CELL SIZING
+// ────────────────────────────────────────────
+function computeCellSize() {
+  const { cols } = state;
+  if (!cols) return;
+
+  // Available width: window - outer padding - board padding - gaps
+  const outerPad  = 20;           // app side padding (8px × 2 + some margin)
+  const boardPad  = 32;           // board internal padding (16px × 2)
+  const gapTotal  = (cols - 1) * 3;
+  const available = window.innerWidth - outerPad - boardPad - gapTotal;
+
+  // Clamp between 20px and 36px
+  const size = Math.max(20, Math.min(36, Math.floor(available / cols)));
+
+  // Font size scales with cell
+  const font = size <= 22 ? '0.58rem'
+             : size <= 26 ? '0.68rem'
+             : size <= 30 ? '0.76rem'
+             : '0.85rem';
+
+  const root = document.documentElement;
+  root.style.setProperty('--cell-size', size + 'px');
+  root.style.setProperty('--cell-font', font);
 }
